@@ -43,35 +43,50 @@ enum class LunexaBadgeType(val label: String, val tint: Color, val glyph: String
     PREMIUM("Premium", Color(0xFFE04FA8), "✦"),
 }
 
-/** A lightweight scalloped verification seal, matching the familiar blue check badge. */
+/** Smooth scalloped seal with rounded lobes and a thick white check, like the supplied reference. */
 @Composable
 private fun LunexaSeal(color: Color, modifier: Modifier = Modifier) {
-    Canvas(modifier = modifier.size(19.dp)) {
+    Canvas(modifier = modifier.size(20.dp)) {
         val cx = size.width / 2f
         val cy = size.height / 2f
-        val outer = size.minDimension / 2f
-        val inner = outer * 0.87f
-        val path = Path()
+        val outer = size.minDimension * 0.49f
+        val samples = 144
         val lobes = 12
-        for (i in 0 until lobes * 2) {
-            val angle = -PI / 2.0 + i * PI / lobes
-            val radius = if (i % 2 == 0) outer else inner
-            val x = cx + cos(angle).toFloat() * radius
-            val y = cy + sin(angle).toFloat() * radius
-            if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+        val points = (0..samples).map { i ->
+            val angle = -PI / 2.0 + 2.0 * PI * i / samples
+            // Gentle radial wave creates rounded petals instead of sharp star points.
+            val radius = outer * (0.91f + 0.09f * cos(lobes * angle).toFloat())
+            Offset(
+                cx + cos(angle).toFloat() * radius,
+                cy + sin(angle).toFloat() * radius,
+            )
+        }
+        val path = Path()
+        val firstMid = Offset(
+            (points[0].x + points[1].x) / 2f,
+            (points[0].y + points[1].y) / 2f,
+        )
+        path.moveTo(firstMid.x, firstMid.y)
+        for (i in 1 until samples) {
+            val mid = Offset(
+                (points[i].x + points[i + 1].x) / 2f,
+                (points[i].y + points[i + 1].y) / 2f,
+            )
+            path.quadraticTo(points[i].x, points[i].y, mid.x, mid.y)
         }
         path.close()
         drawPath(path, color)
+
         val check = Path().apply {
-            moveTo(size.width * 0.27f, size.height * 0.53f)
+            moveTo(size.width * 0.25f, size.height * 0.52f)
             lineTo(size.width * 0.43f, size.height * 0.68f)
-            lineTo(size.width * 0.74f, size.height * 0.34f)
+            lineTo(size.width * 0.76f, size.height * 0.33f)
         }
         drawPath(
             check,
             Color.White,
             style = Stroke(
-                width = size.minDimension * 0.105f,
+                width = size.minDimension * 0.13f,
                 cap = StrokeCap.Round,
                 join = StrokeJoin.Round,
             ),
@@ -79,10 +94,7 @@ private fun LunexaSeal(color: Color, modifier: Modifier = Modifier) {
     }
 }
 
-/**
- * Distinct saturated colors keep badges recognizable in compact conversation rows.
- * The component avoids blur/shadows to keep scrolling and battery use efficient.
- */
+/** Lightweight badges: no blur or heavy shadow, so scrolling lists remain smooth. */
 @Composable
 fun LunexaBadge(
     type: LunexaBadgeType,
