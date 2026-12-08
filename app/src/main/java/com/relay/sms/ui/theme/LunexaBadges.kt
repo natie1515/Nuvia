@@ -53,12 +53,12 @@ private fun LunexaVerificationSeal(
         val centerY = size.height / 2f
         val outerRadius = size.minDimension * 0.49f
         val lobes = 12
-        val samples = 240
+        val samples = 288
         val points = (0..samples).map { index ->
             val angle = -PI / 2.0 + (2.0 * PI * index / samples)
-            // Smooth sinusoidal lobes: rounded tips, no sharp star corners.
+            // More pronounced radial peaks and deep rounded valleys, like WhatsApp's seal.
             val radius = outerRadius * (
-                0.91f + 0.09f * cos(lobes * angle).toFloat()
+                0.82f + 0.18f * cos(lobes * angle).toFloat()
             )
             Offset(
                 centerX + cos(angle).toFloat() * radius,
@@ -66,10 +66,20 @@ private fun LunexaVerificationSeal(
             )
         }
 
+        // Quadratic smoothing rounds the tips without removing the visible points.
         val sealPath = Path()
-        sealPath.moveTo(points.first().x, points.first().y)
-        for (index in 1 until points.size) {
-            sealPath.lineTo(points[index].x, points[index].y)
+        val firstMid = Offset(
+            (points[0].x + points[1].x) / 2f,
+            (points[0].y + points[1].y) / 2f,
+        )
+        sealPath.moveTo(firstMid.x, firstMid.y)
+        for (index in 1 until samples) {
+            val next = points[index + 1]
+            val mid = Offset(
+                (points[index].x + next.x) / 2f,
+                (points[index].y + next.y) / 2f,
+            )
+            sealPath.quadraticTo(points[index].x, points[index].y, mid.x, mid.y)
         }
         sealPath.close()
         drawPath(sealPath, color)
