@@ -14,7 +14,7 @@
     <string name="keep_alive_notification_title">Lunexa está activa</string>
     <string name="keep_alive_notification_text">Necesaria para recibir SMS / MMS de forma fiable en su teléfono.</string>
     <string name="settings_keep_alive_title">Modo resistente (Xiaomi / Huawei…)</string>
-    <string name="settings_keep_alive_desc">Mantiene Relay activa en segundo plano mediante una notificación permanente en la barra de estado (obligación de Android para cualquier servicio en primer plano: no se puede descartar mientras el interruptor esté activado). Útil en las ROM agresivas (Xiaomi MIUI/HyperOS, Huawei EMUI/HarmonyOS, Honor MagicOS, Oppo/Realme/OnePlus ColorOS, Vivo/iQOO FunTouch, Meizu Flyme, ASUS Zen UI), que de lo contrario cierran las apps de SMS de terceros y bloquean los MMS y las notificaciones. Inútil en Pixel, Samsung Galaxy, Sony, Fairphone, Motorola, Nokia, Nothing Phone: en estos, déjelo desactivado.</string>
+    <string name="settings_keep_alive_desc">Mantiene Lunexa activa en segundo plano mediante una notificación permanente en la barra de estado (obligación de Android para cualquier servicio en primer plano: no se puede descartar mientras el interruptor esté activado). Útil en las ROM agresivas (Xiaomi MIUI/HyperOS, Huawei EMUI/HarmonyOS, Honor MagicOS, Oppo/Realme/OnePlus ColorOS, Vivo/iQOO FunTouch, Meizu Flyme, ASUS Zen UI), que de lo contrario cierran las apps de SMS de terceros y bloquean los MMS y las notificaciones. Inútil en Pixel, Samsung Galaxy, Sony, Fairphone, Motorola, Nokia, Nothing Phone: en estos, déjelo desactivado.</string>
 
 
     <!-- Common -->
