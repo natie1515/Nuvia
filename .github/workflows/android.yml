@@ -1,8 +1,9 @@
 name: Android CI
 
 on:
+  workflow_dispatch:
   push:
-    branches: [ main, develop, 'fix/**', 'feat/**', 'build/**' ]
+    branches: [ main, develop, 'fix/**', 'feat/**', 'build/**', 'lunexa-branding' ]
     # 🔴 v1.27.2 (2026-08-05) — LES TAGS DECLENCHENT LA CI, eux aussi.
     #
     # Sans cette ligne, un tag ne verifiait RIEN par lui-meme. Le 2026-08-05, la sequence a ete :
@@ -119,7 +120,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
         with:
-          name: relay-debug-apks
+          name: lunexa-debug-apks
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: warn
 
@@ -129,7 +130,7 @@ jobs:
       - name: Upload release APK
         uses: actions/upload-artifact@v7
         with:
-          name: relay-release-apks
+          name: lunexa-release-apks
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: warn
            
