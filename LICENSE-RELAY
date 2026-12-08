@@ -1,14 +1,7 @@
-Relay Proprietary License
-
-Copyright 2026 Relay Messaging. All rights reserved.
-
-This license applies ONLY to files in this repository that carry the Relay
-proprietary header ("Copyright 2026 Relay Messaging. All rights reserved."),
-and to Relay's modifications in files that carry the Relay modification
-notice ("Copyright 2026 Relay Messaging (modifications)."). Those files and
-those modifications are the exclusive property of Relay Messaging and may not
-be copied, modified, distributed, or used, in whole or in part, without prior
-written permission from Relay Messaging.
-
-All other files in this repository are licensed under the Apache License,
-Version 2.0 (see LICENSE), unless a file states otherwise.
+Aviso de uso y modificación libre (bajo tu responsabilidad)
+​Al utilizar, copiar, modificar o redistribuir este trabajo o cualquier obra derivada del mismo, aceptas las siguientes condiciones:
+​1. Permiso amplio de uso y edición: Puedes usar, reproducir, modificar, editar cualquier parte, combinar y distribuir este trabajo (en código fuente, documentación, configuraciones u otros formatos), para fines personales o comerciales, de forma gratuita y sin restricciones de edición.
+​2. Edición bajo tu propia responsabilidad: Puedes cambiarlo y editarlo todo, pero lo haces exclusivamente bajo tu propia responsabilidad. Tú asumes todos los riesgos derivados de modificar, ejecutar, integrar o distribuir el trabajo o tus cambios.
+​3. Sin garantías ("TAL CUAL"): El trabajo y cualquier modificación o contribución se entregan "TAL CUAL", sin garantías de ningún tipo (ni expresas ni implícitas), incluyendo garantías de comerciabilidad, idoneidad para un propósito particular o no infracción.
+​4. Limitación de responsabilidad: En ningún caso los autores o colaboradores serán responsables por daños directos, indirectos, incidentales, especiales o consecuentes (incluyendo pérdida de datos, fallos de sistemas, interrupción del trabajo o pérdidas comerciales) derivados del uso, la edición o la imposibilidad de usar el trabajo, incluso si se advirtió sobre la posibilidad de dichos daños.
+​5. Atribución y avisos: Si redistribuyes el trabajo o versiones modificadas, conserva los avisos originales de autoría/licencia cuando corresponda e indica claramente los cambios que hayas realizado.
