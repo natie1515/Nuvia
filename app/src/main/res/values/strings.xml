@@ -14,7 +14,7 @@
     <string name="keep_alive_notification_title">Lunexa is active</string>
     <string name="keep_alive_notification_text">Required to receive SMS / MMS reliably on your phone.</string>
     <string name="settings_keep_alive_title">Resistant mode (Xiaomi / Huawei…)</string>
-    <string name="settings_keep_alive_desc">Keeps Relay alive in the background via a permanent notification in the status bar (mandatory Android contract for any foreground service — it cannot be dismissed while the toggle is ON). Useful on aggressive ROMs (Xiaomi MIUI/HyperOS, Huawei EMUI/HarmonyOS, Honor MagicOS, Oppo/Realme/OnePlus ColorOS, Vivo/iQOO FunTouch, Meizu Flyme, ASUS Zen UI) which otherwise kill third-party SMS apps and block MMS/notifications. Useless on Pixel, Samsung Galaxy, Sony, Fairphone, Motorola, Nokia, Nothing Phone — leave OFF on these.</string>
+    <string name="settings_keep_alive_desc">Keeps Lunexa active in the background via a permanent notification in the status bar (mandatory Android contract for any foreground service — it cannot be dismissed while the toggle is ON). Useful on aggressive ROMs (Xiaomi MIUI/HyperOS, Huawei EMUI/HarmonyOS, Honor MagicOS, Oppo/Realme/OnePlus ColorOS, Vivo/iQOO FunTouch, Meizu Flyme, ASUS Zen UI) which otherwise kill third-party SMS apps and block MMS/notifications. Useless on Pixel, Samsung Galaxy, Sony, Fairphone, Motorola, Nokia, Nothing Phone — leave OFF on these.</string>
 
 
     <!-- Common -->
