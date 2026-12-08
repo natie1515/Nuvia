@@ -52,34 +52,34 @@ private fun LunexaVerificationSeal(
         val centerX = size.width / 2f
         val centerY = size.height / 2f
         val outerRadius = size.minDimension * 0.49f
+        val innerRadius = outerRadius * 0.76f
         val lobes = 12
-        val samples = 288
-        val points = (0..samples).map { index ->
-            val angle = -PI / 2.0 + (2.0 * PI * index / samples)
-            // More pronounced radial peaks and deep rounded valleys, like WhatsApp's seal.
-            val radius = outerRadius * (
-                0.82f + 0.18f * cos(lobes * angle).toFloat()
-            )
+
+        // Meta Verified-inspired rosette: twelve clear outward points with deep,
+        // evenly spaced valleys. Small quadratic curves soften each corner.
+        val vertices = (0 until lobes * 2).map { index ->
+            val angle = -PI / 2.0 + index * PI / lobes
+            val radius = if (index % 2 == 0) outerRadius else innerRadius
             Offset(
                 centerX + cos(angle).toFloat() * radius,
                 centerY + sin(angle).toFloat() * radius,
             )
         }
-
-        // Quadratic smoothing rounds the tips without removing the visible points.
         val sealPath = Path()
-        val firstMid = Offset(
-            (points[0].x + points[1].x) / 2f,
-            (points[0].y + points[1].y) / 2f,
+        val entry = vertices.first()
+        val previous = vertices.last()
+        val startPoint = Offset(
+            entry.x * 0.82f + previous.x * 0.18f,
+            entry.y * 0.82f + previous.y * 0.18f,
         )
-        sealPath.moveTo(firstMid.x, firstMid.y)
-        for (index in 1 until samples) {
-            val next = points[index + 1]
-            val mid = Offset(
-                (points[index].x + next.x) / 2f,
-                (points[index].y + next.y) / 2f,
+        sealPath.moveTo(startPoint.x, startPoint.y)
+        vertices.forEachIndexed { index, vertex ->
+            val next = vertices[(index + 1) % vertices.size]
+            val curveEnd = Offset(
+                vertex.x * 0.82f + next.x * 0.18f,
+                vertex.y * 0.82f + next.y * 0.18f,
             )
-            sealPath.quadraticTo(points[index].x, points[index].y, mid.x, mid.y)
+            sealPath.quadraticTo(vertex.x, vertex.y, curveEnd.x, curveEnd.y)
         }
         sealPath.close()
         drawPath(sealPath, color)
