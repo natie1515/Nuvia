@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base app theme (Compose uses MaterialTheme; this is only for the splash window) -->
-    <style name="Theme.Relay" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">@color/md_theme_light_background</item>
+    <style name="Theme.Lunexa" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFFFF7FA</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
@@ -24,8 +24,8 @@
         icon to a 192dp circle, so the mark in ic_splash_logo was
         sized to fit inside it.)
     -->
-    <style name="Theme.Relay.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/md_theme_light_background</item>
+    <style name="Theme.Lunexa.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FF351824</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
         <item name="postSplashScreenTheme">@style/Theme.Relay</item>
         <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
