@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
 
-    <string name="app_name">Relay</string>
+    <string name="app_name">Lunexa</string>
 
     <!-- v1.3.7 — Splash de présentation au premier lancement (logo animé + tagline). -->
     <string name="splash_tagline">Messagerie privée, sans publicité, qui vous donne le contrôle. Aucun traqueur, aucune analyse, et aucun compte cloud obligatoire. Vos messages restent les vôtres.</string>
-    <string name="splash_logo_content_description">Logo Relay</string>
+    <string name="splash_logo_content_description">Logo Lunexa</string>
     <string name="splash_skip_hint">Toucher l\'écran pour continuer</string>
     <string name="splash_skip_label">Passer le splash</string>
 
     <!-- v1.3.10 — Foreground KeepAliveService (mode opt-in pour ROMs OEM agressives). -->
-    <string name="keep_alive_notification_title">Relay est actif</string>
+    <string name="keep_alive_notification_title">Lunexa est active</string>
     <string name="keep_alive_notification_text">Nécessaire pour recevoir vos SMS / MMS de manière fiable sur votre téléphone.</string>
     <string name="settings_keep_alive_title">Mode résistant (Xiaomi / Huawei…)</string>
     <string name="settings_keep_alive_desc">Maintient Relay actif en arrière-plan via une notification permanente dans la barre de statut (contrat Android obligatoire pour tout service foreground — elle ne peut pas être effacée tant que le mode est ON). Utile sur les ROMs agressives (Xiaomi MIUI/HyperOS, Huawei EMUI/HarmonyOS, Honor MagicOS, Oppo/Realme/OnePlus ColorOS, Vivo/iQOO FunTouch, Meizu Flyme, ASUS Zen UI) qui tuent sinon les apps SMS tierces et bloquent les MMS / notifications. Inutile sur Pixel, Samsung Galaxy, Sony, Fairphone, Motorola, Nokia, Nothing Phone — laisser OFF sur ces téléphones.</string>
